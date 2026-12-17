@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOPORA — Shop Smarter. Live Better.</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar text-center py-2">
+    <div class="container">
+      <span><i class="fa-solid fa-truck-fast me-2"></i>Free shipping on orders above <strong>₹999</strong> &nbsp;|&nbsp; Use code <strong>SHOPORA20</strong> for 20% off</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="mainHeader" class="sticky-top bg-white border-bottom">
+    <nav class="navbar navbar-expand-lg py-2 py-lg-3">
+      <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#home">
+          <span class="brand-mark">S</span>
+          <span class="brand-text">SHOPORA</span>
+        </a>
+
+        <!-- Mobile Right Icons -->
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <button class="icon-btn position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer" aria-label="Wishlist">
+            <i class="fa-regular fa-heart"></i>
+            <span class="count-badge wishlist-count">0</span>
+          </button>
+          <button class="icon-btn position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="count-badge cart-count">0</span>
+          </button>
+          <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars fs-5"></i>
+          </button>
+        </div>
+
+        <!-- Collapsible Content -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <!-- Search Bar with Category Dropdown -->
+          <form id="headerSearchForm" class="search-wrapper mx-lg-auto my-3 my-lg-0">
+            <select id="headerCategorySelect" class="form-select search-category" aria-label="Select category">
+              <option value="all">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Shoes">Shoes</option>
+              <option value="Watches">Watches</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Home & Living">Home & Living</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Sports">Sports</option>
+            </select>
+            <input type="text" id="headerSearchInput" class="form-control search-input" placeholder="Search products, brands and more..." aria-label="Search products" />
+            <button type="submit" class="btn search-btn" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+
+          <!-- Navigation Links -->
+          <ul class="navbar-nav align-items-lg-center gap-lg-1 me-lg-3 mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="#products">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#flashSale">Deals</a></li>
+          </ul>
+
+          <!-- Desktop Right Actions -->
+          <div class="d-flex align-items-center gap-2">
+            <button class="icon-btn" type="button" id="accountBtn" data-bs-toggle="modal" data-bs-target="#accountModal" title="Account">
+              <i class="fa-regular fa-user"></i>
+              <span class="d-lg-none ms-2 small fw-medium">Account</span>
+            </button>
+            <button class="icon-btn position-relative d-none d-lg-inline-flex" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer" title="Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="count-badge wishlist-count">0</span>
+            </button>
+            <button class="icon-btn position-relative d-none d-lg-inline-flex" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" title="Shopping Cart">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="count-badge cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section py-5">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 hero-animate">
+            <span class="hero-badge">NEW COLLECTION 2026</span>
+            <h1 class="hero-title mt-3 mb-3">Discover Your Perfect Style.</h1>
+            <p class="hero-desc mb-4">
+              Shop curated essentials across electronics, fashion, footwear, and modern living. Crafted for quality, delivered reliably across India.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#products" class="btn btn-primary btn-lg px-4">Shop Now</a>
+              <a href="#categories" class="btn btn-outline-dark btn-lg px-4">Explore Collection</a>
+            </div>
+            <div class="row g-4 mt-4 pt-3 border-top hero-stats">
+              <div class="col-4">
+                <h5 class="fw-bold mb-0">50K+</h5>
+                <small class="text-muted">Happy Shoppers</small>
+              </div>
+              <div class="col-4">
+                <h5 class="fw-bold mb-0">4.9/5</h5>
+                <small class="text-muted">Average Rating</small>
+              </div>
+              <div class="col-4">
+                <h5 class="fw-bold mb-0">7 Days</h5>
+                <small class="text-muted">Easy Returns</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 hero-animate delay-1">
+            <div class="hero-image-card">
+              <img src="https://static.vecteezy.com/system/resources/previews/006/388/795/non_2x/online-shopping-illustration-there-is-a-white-mobile-a-red-shopping-cart-and-a-shopping-bag-design-for-website-sale-banner-landing-page-mobile-app-shop-online-online-store-business-vector.jpg" alt="Modern lifestyle fashion shopping" class="img-fluid rounded-4" />
+              <div class="hero-floating-card">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="floating-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div>
+                    <div class="fw-semibold small">100% Authentic</div>
+                    <div class="text-muted" style="font-size: 0.78rem;">Quality checked before dispatch</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Brands -->
+    <section class="py-4 border-top border-bottom bg-light-subtle">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-around align-items-center gap-4 text-muted trusted-brands">
+          <span>NIKE</span>
+          <span>APPLE</span>
+          <span>SONY</span>
+          <span>SAMSUNG</span>
+          <span>FOSSIL</span>
+          <span>ADIDAS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <!-- <section id="categories" class="py-5 reveal">
+      <div class="container py-lg-3">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <div>
+            <p class="section-eyebrow mb-1">Browse by Category</p>
+            <h2 class="section-title mb-0">Shop What You Love</h2>
+          </div>
+          <button class="btn btn-link text-decoration-none p-0 fw-medium" id="viewAllCategoriesBtn">View All Products <i class="fa-solid fa-arrow-right ms-1"></i></button>
+        </div>
+        <div class="row g-3 g-md-4" id="categoriesGrid">
+          Rendered by JS
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Flash Sale Section -->
+    <section id="flashSale" class="py-5 bg-surface reveal">
+      <div class="container py-lg-3">
+        <div class="flash-banner p-4 p-lg-5 rounded-4 border bg-white">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <span class="badge bg-danger-subtle text-danger mb-2 px-3 py-2 rounded-pill fw-semibold">
+                <i class="fa-solid fa-bolt me-1"></i> LIMITED TIME DEALS
+              </span>
+              <h2 class="fw-bold mb-2">Flash Sale — Up to 45% Off</h2>
+              <p class="text-muted mb-4">Handpicked best sellers at special seasonal prices. Use coupon <strong>SAVE10</strong> for an extra 10% off at checkout.</p>
+              <a href="#products" class="btn btn-primary px-4" id="shopDealsBtn">Shop Special Offers</a>
+            </div>
+            <div class="col-lg-6 text-lg-end">
+              <p class="small text-muted fw-semibold text-uppercase mb-2">Offer Ends In</p>
+              <div class="countdown d-inline-flex gap-2 gap-sm-3" id="flashCountdown">
+                <div class="time-box"><span id="cdHours">08</span><small>Hrs</small></div>
+                <div class="time-box"><span id="cdMinutes">45</span><small>Min</small></div>
+                <div class="time-box"><span id="cdSeconds">19</span><small>Sec</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products & Filter Section -->
+    <section id="products" class="py-5 reveal">
+      <div class="container py-lg-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <p class="section-eyebrow mb-1">Curated Collection</p>
+            <h2 class="section-title mb-0">Featured Products</h2>
+          </div>
+
+          <!-- Collection Tabs -->
+          <div class="d-flex flex-wrap gap-2" id="collectionTabs">
+            <button class="filter-pill active" data-tag="all">All</button>
+            <button class="filter-pill" data-tag="Trending">Trending</button>
+            <button class="filter-pill" data-tag="Best Seller">Best Sellers</button>
+            <button class="filter-pill" data-tag="New Arrival">New Arrivals</button>
+            <button class="filter-pill" data-tag="Special Offer">Special Offers</button>
+          </div>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="filter-bar p-3 rounded-3 border bg-white mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-6 col-md-3 col-lg-2">
+              <label for="filterCategory" class="form-label small fw-medium text-muted mb-1">Category</label>
+              <select id="filterCategory" class="form-select form-select-sm">
+                <option value="all">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Watches">Watches</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Home & Living">Home & Living</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Sports">Sports</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+              <label for="filterMinPrice" class="form-label small fw-medium text-muted mb-1">Min Price (₹)</label>
+              <input type="number" id="filterMinPrice" class="form-control form-control-sm" placeholder="0" min="0" />
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+              <label for="filterMaxPrice" class="form-label small fw-medium text-muted mb-1">Max Price (₹)</label>
+              <input type="number" id="filterMaxPrice" class="form-control form-control-sm" placeholder="50000" min="0" />
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+              <label for="filterRating" class="form-label small fw-medium text-muted mb-1">Min Rating</label>
+              <select id="filterRating" class="form-select form-select-sm">
+                <option value="0">All Ratings</option>
+                <option value="4.5">4.5★ & up</option>
+                <option value="4">4.0★ & up</option>
+                <option value="3.5">3.5★ & up</option>
+              </select>
+            </div>
+            <div class="col-8 col-md-6 col-lg-2">
+              <label for="sortProducts" class="form-label small fw-medium text-muted mb-1">Sort By</label>
+              <select id="sortProducts" class="form-select form-select-sm">
+                <option value="popular">Popularity</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest First</option>
+              </select>
+            </div>
+            <div class="col-4 col-md-6 col-lg-2">
+              <button type="button" id="clearFiltersBtn" class="btn btn-outline-secondary btn-sm w-100">
+                <i class="fa-solid fa-rotate-left me-1"></i> Clear
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Count -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <small class="text-muted" id="productResultCount">Showing 0 products</small>
+        </div>
+
+        <!-- Products Grid (2 col mobile, 3 col tablet, 4 col desktop) -->
+        <div class="row g-3 g-md-4" id="productsGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyProductsState" class="text-center py-5 d-none">
+          <i class="fa-solid fa-magnifying-glass fa-2x text-muted mb-3"></i>
+          <h5 class="fw-semibold">No products found</h5>
+          <p class="text-muted small">Try adjusting your search or clearing your active filters.</p>
+          <button class="btn btn-primary btn-sm px-4" id="emptyResetBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recently Viewed Products -->
+    <section id="recentlyViewedSection" class="py-5 bg-surface d-none reveal">
+      <div class="container">
+        <h3 class="section-title fs-4 mb-4">Recently Viewed</h3>
+        <div class="row g-3 g-md-4" id="recentlyViewedGrid"></div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="py-5 border-top reveal">
+      <div class="container py-lg-3">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow mb-1">Testimonials</p>
+          <h2 class="section-title">What Our Customers Say</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testimonial-card h-100 p-4 rounded-4 border bg-white">
+              <div class="text-warning mb-2">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-muted small mb-3">"Clean website, super fast delivery to Pune, and the wireless headphones sounded far better than I expected for the price."</p>
+              <div class="fw-semibold small">Ananya Sharma</div>
+              <div class="text-muted" style="font-size: 0.78rem;">Verified Buyer, Pune</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card h-100 p-4 rounded-4 border bg-white">
+              <div class="text-warning mb-2">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <p class="text-muted small mb-3">"Ordered running shoes and a minimalist watch. Both came well-packaged and the checkout experience was effortless."</p>
+              <div class="fw-semibold small">Rohan Mehta</div>
+              <div class="text-muted" style="font-size: 0.78rem;">Verified Buyer, Ahmedabad</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card h-100 p-4 rounded-4 border bg-white">
+              <div class="text-warning mb-2">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-muted small mb-3">"I love how uncluttered SHOPORA feels compared to other shopping sites. Easy wishlist saving and transparent pricing."</p>
+              <div class="fw-semibold small">Priya Nair</div>
+              <div class="text-muted" style="font-size: 0.78rem;">Verified Buyer, Bengaluru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-5 bg-surface border-top reveal">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-6">
+            <h3 class="fw-bold mb-2">Join the SHOPORA Club</h3>
+            <p class="text-muted small mb-4">Get early access to new arrivals, flash sales, and exclusive member coupons. No spam, ever.</p>
+            <form id="newsletterForm" class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+              <input type="email" id="newsletterEmail" class="form-control" placeholder="Enter your email address" required />
+              <button type="submit" class="btn btn-primary px-4 text-nowrap">Subscribe</button>
+            </form>
+            <small id="newsletterMsg" class="d-block mt-2"></small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer pt-5 pb-4 bg-white border-top">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom">
+        <div class="col-lg-4">
+          <a class="navbar-brand fw-bold d-inline-flex align-items-center gap-2 mb-3" href="#home">
+            <span class="brand-mark">S</span>
+            <span class="brand-text">SHOPORA</span>
+          </a>
+          <p class="text-muted small mb-3">Shop Smarter. Live Better. A curated destination for modern electronics, fashion, footwear, and everyday essentials.</p>
+          <div class="d-flex gap-3 social-links">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6 class="fw-semibold mb-3">Company</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#home">About Us</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Featured Products</a></li>
+            <li><a href="#flashSale">Special Offers</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6 class="fw-semibold mb-3">Customer Support</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#accountModal">My Account</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Return &amp; Refund Policy</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6 class="fw-semibold mb-3">Legal &amp; Trust</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li class="text-muted small mt-2"><i class="fa-solid fa-envelope me-2"></i>support@shopora.demo</li>
+            <li class="text-muted small"><i class="fa-solid fa-phone me-2"></i>+91 1800-000-000 (Demo)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 gap-2">
+        <small class="text-muted">© 2026 SHOPORA. Frontend Demo Storefront — No real payments processed.</small>
+        <div class="d-flex gap-3 text-muted fs-5">
+          <i class="fa-brands fa-cc-visa" title="Visa"></i>
+          <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+          <i class="fa-solid fa-mobile-screen-button" title="UPI"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       OFFCANVAS: SHOPPING CART
+  =========================================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold" id="cartDrawerLabel">
+        Shopping Cart <span class="badge bg-primary-subtle text-primary ms-1 cart-count">0</span>
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1"></div>
+
+      <!-- Cart Footer / Summary -->
+      <div id="cartSummarySection" class="border-top pt-3 mt-3 d-none">
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" id="couponInput" class="form-control" placeholder="Coupon code (SAVE10 / SHOPORA20)" />
+          <button class="btn btn-outline-primary" type="button" id="applyCouponBtn">Apply</button>
+        </div>
+        <small id="couponMessage" class="d-block mb-2"></small>
+
+        <div class="d-flex justify-content-between small mb-1">
+          <span class="text-muted">Subtotal</span>
+          <span id="cartSubtotal" class="fw-medium">₹0</span>
+        </div>
+        <div class="d-flex justify-content-between small mb-1">
+          <span class="text-muted">Discount</span>
+          <span id="cartDiscount" class="text-success fw-medium">-₹0</span>
+        </div>
+        <div class="d-flex justify-content-between small mb-2">
+          <span class="text-muted">Delivery</span>
+          <span id="cartDelivery" class="fw-medium">₹0</span>
+        </div>
+        <div class="d-flex justify-content-between fw-bold border-top pt-2 mb-3">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button class="btn btn-primary w-100 py-2" id="proceedToCheckoutBtn">
+          Proceed to Checkout <i class="fa-solid fa-arrow-right ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       OFFCANVAS: WISHLIST
+  =========================================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistDrawer" aria-labelledby="wishlistDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold" id="wishlistDrawerLabel">
+        My Wishlist <span class="badge bg-primary-subtle text-primary ms-1 wishlist-count">0</span>
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="wishlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: PRODUCT DETAILS / QUICK VIEW
+  =========================================== -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-0 pb-0">
+          <span class="badge bg-light text-dark border" id="pmCategory">Category</span>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="pm-main-img-wrap rounded-3 border bg-light overflow-hidden mb-2">
+                <img id="pmMainImage" src="" alt="" class="img-fluid w-100" />
+              </div>
+              <div class="d-flex gap-2" id="pmThumbnails"></div>
+            </div>
+            <div class="col-md-6">
+              <h4 class="fw-bold mb-1" id="pmTitle"></h4>
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="text-warning small" id="pmStars"></span>
+                <small class="text-muted" id="pmReviews"></small>
+                <span class="badge bg-success-subtle text-success ms-auto" id="pmStock">In Stock</span>
+              </div>
+              <div class="d-flex align-items-baseline gap-2 mb-3">
+                <h3 class="fw-bold mb-0" id="pmPrice"></h3>
+                <span class="text-muted text-decoration-line-through small" id="pmOriginalPrice"></span>
+                <span class="badge bg-danger-subtle text-danger" id="pmDiscount"></span>
+              </div>
+              <p class="text-muted small mb-3" id="pmDesc"></p>
+
+              <!-- Variant Selection -->
+              <div class="mb-3" id="pmColorWrap">
+                <label class="form-label small fw-semibold mb-1">Color</label>
+                <div class="d-flex gap-2" id="pmColors"></div>
+              </div>
+              <div class="mb-3" id="pmSizeWrap">
+                <label class="form-label small fw-semibold mb-1">Size / Variant</label>
+                <div class="d-flex flex-wrap gap-2" id="pmSizes"></div>
+              </div>
+
+              <!-- Quantity & Buttons -->
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="qty-control d-inline-flex align-items-center border rounded-2">
+                  <button type="button" class="btn btn-sm border-0" id="pmQtyMinus">-</button>
+                  <input type="text" id="pmQtyInput" class="form-control form-control-sm border-0 text-center" value="1" readonly style="width: 42px;" />
+                  <button type="button" class="btn btn-sm border-0" id="pmQtyPlus">+</button>
+                </div>
+                <button type="button" class="btn btn-primary flex-grow-1" id="pmAddToCartBtn">
+                  <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                </button>
+              </div>
+              <button type="button" class="btn btn-dark w-100 mb-3" id="pmBuyNowBtn">Buy Now (Demo)</button>
+
+              <!-- Product Info Tabs -->
+              <ul class="nav nav-tabs small" role="tablist">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabSpecs" type="button">Specs</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabShipping" type="button">Shipping</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabReturns" type="button">Returns</button></li>
+              </ul>
+              <div class="tab-content pt-2 small text-muted">
+                <div class="tab-pane fade show active" id="tabSpecs">Carefully sourced premium materials with 1-year standard brand warranty (where applicable).</div>
+                <div class="tab-pane fade" id="tabShipping">Free delivery on orders above ₹999. Standard dispatch within 24 hours.</div>
+                <div class="tab-pane fade" id="tabReturns">7-day hassle-free replacement and return window from date of delivery.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: CHECKOUT (FRONTEND DEMO)
+  =========================================== -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 class="modal-title fw-bold mb-0">Demo Checkout</h5>
+            <small class="text-muted">Frontend simulation only — no real order or payment is processed.</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="alert alert-info py-2 small mb-4">
+            <i class="fa-solid fa-circle-info me-1"></i>
+            <strong>Demo Mode:</strong> Do not enter real card or banking details.
+          </div>
+
+          <form id="checkoutForm" novalidate>
+            <div class="row g-4">
+              <div class="col-md-7">
+                <h6 class="fw-bold mb-3">1. Customer Information</h6>
+                <div class="row g-2 mb-4">
+                  <div class="col-12">
+                    <input type="text" id="chkName" class="form-control form-control-sm" placeholder="Full Name" required />
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="email" id="chkEmail" class="form-control form-control-sm" placeholder="Email Address" required />
+                    <div class="invalid-feedback">Enter a valid email address.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="tel" id="chkPhone" class="form-control form-control-sm" placeholder="10-digit Phone Number" pattern="[0-9]{10}" required />
+                    <div class="invalid-feedback">Enter a 10-digit mobile number.</div>
+                  </div>
+                </div>
+
+                <h6 class="fw-bold mb-3">2. Delivery Address</h6>
+                <div class="row g-2 mb-4">
+                  <div class="col-12">
+                    <input type="text" id="chkStreet" class="form-control form-control-sm" placeholder="House / Flat, Street / Area" required />
+                    <div class="invalid-feedback">Please enter your street address.</div>
+                  </div>
+                  <div class="col-sm-4">
+                    <input type="text" id="chkCity" class="form-control form-control-sm" placeholder="City" required />
+                    <div class="invalid-feedback">City required.</div>
+                  </div>
+                  <div class="col-sm-4">
+                    <input type="text" id="chkState" class="form-control form-control-sm" placeholder="State" required />
+                    <div class="invalid-feedback">State required.</div>
+                  </div>
+                  <div class="col-sm-4">
+                    <input type="text" id="chkPin" class="form-control form-control-sm" placeholder="PIN Code" pattern="[0-9]{6}" required />
+                    <div class="invalid-feedback">6-digit PIN required.</div>
+                  </div>
+                </div>
+
+                <h6 class="fw-bold mb-2">3. Payment Method (Demo UI)</h6>
+                <div class="d-flex flex-column gap-2">
+                  <label class="payment-option border rounded-3 p-2 small d-flex align-items-center gap-2">
+                    <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+                    <i class="fa-solid fa-money-bill-wave text-success"></i> Cash on Delivery
+                  </label>
+                  <label class="payment-option border rounded-3 p-2 small d-flex align-items-center gap-2">
+                    <input type="radio" name="paymentMethod" value="UPI (Demo)" />
+                    <i class="fa-solid fa-mobile-screen-button text-primary"></i> UPI (Google Pay / PhonePe / Paytm)
+                  </label>
+                  <label class="payment-option border rounded-3 p-2 small d-flex align-items-center gap-2">
+                    <input type="radio" name="paymentMethod" value="Card (Demo)" />
+                    <i class="fa-regular fa-credit-card text-dark"></i> Credit / Debit Card
+                  </label>
+                </div>
+              </div>
+
+              <div class="col-md-5">
+                <div class="bg-light rounded-3 p-3 border">
+                  <h6 class="fw-bold mb-3">Order Summary</h6>
+                  <div id="checkoutSummaryItems" class="small mb-3"></div>
+                  <div class="border-top pt-2 small">
+                    <div class="d-flex justify-content-between mb-1"><span class="text-muted">Subtotal</span><span id="chkSubtotal">₹0</span></div>
+                    <div class="d-flex justify-content-between mb-1"><span class="text-muted">Discount</span><span id="chkDiscount" class="text-success">-₹0</span></div>
+                    <div class="d-flex justify-content-between mb-2"><span class="text-muted">Delivery</span><span id="chkDelivery">₹0</span></div>
+                    <div class="d-flex justify-content-between fw-bold fs-6 border-top pt-2"><span>Total</span><span id="chkTotal">₹0</span></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100 mt-3">Place Demo Order</button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div id="checkoutSuccess" class="text-center py-4 d-none">
+            <div class="success-circle mx-auto mb-3"><i class="fa-solid fa-check"></i></div>
+            <h4 class="fw-bold">Demo Order Confirmed!</h4>
+            <p class="text-muted small mb-1">Order ID: <strong id="demoOrderId"></strong></p>
+            <p class="text-muted small mb-4">This is a frontend simulation. No real payment was charged.</p>
+            <button class="btn btn-primary px-4" data-bs-dismiss="modal">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: USER ACCOUNT (DEMO AUTH)
+  =========================================== -->
+  <div class="modal fade" id="accountModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 class="modal-title fw-bold mb-0">My Account</h5>
+            <small class="text-muted">Frontend demo authentication (saved locally)</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Logged Out View -->
+          <div id="authFormsView">
+            <ul class="nav nav-pills nav-fill mb-3 small" role="tablist">
+              <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#loginTab" type="button">Login</button></li>
+              <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#registerTab" type="button">Register</button></li>
+              <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#forgotTab" type="button">Forgot?</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="loginTab">
+                <form id="loginForm">
+                  <div class="mb-3"><input type="email" id="loginEmail" class="form-control" placeholder="Email Address" required /></div>
+                  <div class="mb-3"><input type="password" id="loginPassword" class="form-control" placeholder="Password" required /></div>
+                  <button type="submit" class="btn btn-primary w-100">Login (Demo)</button>
+                </form>
+              </div>
+              <div class="tab-pane fade" id="registerTab">
+                <form id="registerForm">
+                  <div class="mb-2"><input type="text" id="regName" class="form-control" placeholder="Full Name" required /></div>
+                  <div class="mb-2"><input type="email" id="regEmail" class="form-control" placeholder="Email Address" required /></div>
+                  <div class="mb-3"><input type="password" id="regPassword" class="form-control" placeholder="Create Password" minlength="4" required /></div>
+                  <button type="submit" class="btn btn-primary w-100">Create Demo Account</button>
+                </form>
+              </div>
+              <div class="tab-pane fade" id="forgotTab">
+                <form id="forgotForm">
+                  <p class="small text-muted">Enter your email to simulate a password reset message.</p>
+                  <div class="mb-3"><input type="email" class="form-control" placeholder="Email Address" required /></div>
+                  <button type="submit" class="btn btn-outline-primary w-100">Send Reset Link (Demo)</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logged In View -->
+          <div id="profileView" class="d-none">
+            <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+              <div class="avatar-circle" id="profileInitials">U</div>
+              <div>
+                <h6 class="fw-bold mb-0" id="profileName">Demo User</h6>
+                <small class="text-muted" id="profileEmail">user@shopora.demo</small>
+              </div>
+            </div>
+            <h6 class="fw-semibold small mb-2">My Orders (Demo History)</h6>
+            <div id="demoOrdersList" class="small text-muted mb-3">No demo orders placed yet.</div>
+            <h6 class="fw-semibold small mb-2">Saved Address</h6>
+            <p class="small text-muted bg-light p-2 rounded-2 border mb-4" id="savedAddressText">Gandhinagar, Gujarat 382010 (Sample)</p>
+            <button type="button" class="btn btn-outline-danger btn-sm w-100" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+  <!-- jQuery 3.7 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
